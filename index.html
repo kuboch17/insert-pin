@@ -520,16 +520,12 @@
 
       .nebra {
         position: absolute;
-        right: 3vw;
+        left: 3vw;
         bottom: 5svh;
         width: min(390px, 42vw - 184px, 48svh);
         display: flex;
         align-items: center;
         z-index: 2;
-      }
-      .connections-panel:has(.hamburghini-photo) .nebra {
-        right: auto;
-        left: 3vw;
       }
       .nebra-print {
         position: relative;
@@ -572,7 +568,7 @@
         to { transform: translateX(105%); }
       }
       @media (max-width: 900px) {
-        .nebra { width: min(53vw, 260px); right: 5vw; bottom: 24px; }
+        .nebra { width: min(53vw, 260px); bottom: 24px; }
         .connections-panel:has(.nebra) { padding-bottom: calc(min(37.5vw, 165px) + 40px); }
       }
 
