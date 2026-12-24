@@ -1153,7 +1153,6 @@
     <template id="gift-page">
       <main class="gift-page">
         <div class="gift-stage">
-          <h1 tabindex="-1">Ešte niečo <em>pre teba</em></h1>
           <button class="present" aria-label="Potiahni za stužku alebo stlač Enter" type="button">
             <svg viewBox="0 0 400 380" aria-hidden="true">
               <defs>
@@ -1177,71 +1176,196 @@
                 </g>
               </defs>
               <ellipse cx="200" cy="350" rx="162" ry="15" fill="#3b0d38" opacity=".27"/>
-              <path class="inside" d="M61 149L90 106H310L339 149Z" fill="#792042"/>
-              <g class="ticket-tips">
-                <g transform="translate(88 126)">
-                  <rect width="105" height="190" rx="8" fill="#fff3db"/>
-                  <path fill="#ff9aab" d="M0 9Q0 0 9 0H96Q105 0 105 9V17H0Z"/>
-                  <path d="M8 9H96" stroke="#791f40" stroke-width="4" stroke-dasharray="4 4"/>
-                </g>
-                <g transform="translate(207 126)">
-                  <rect width="105" height="190" rx="8" fill="#fff3db"/>
-                  <path fill="#c7b1fa" d="M0 9Q0 0 9 0H96Q105 0 105 9V17H0Z"/>
-                  <path d="M8 9H96" stroke="#43243c" stroke-width="4" stroke-dasharray="4 4"/>
-                </g>
-              </g>
-              <g class="parcel">
-                <rect x="61" y="146" width="278" height="204" rx="11" fill="url(#wrap)"/>
-                <path class="ribbon-band" fill="url(#satin)" d="M171 146h58v204h-58z"/>
-                <path class="lid-shadow" fill="#780f3d" opacity=".23" d="M61 157h278v42l-278 9z"/>
-              </g>
+
+              <path class="wall left" fill="url(#wrap)" d="M61 145H201V350H69Q61 350 61 342Z"/>
+              <path class="wall right" fill="url(#wrap)" d="M199 145H339V342Q339 350 331 350H199Z"/>
+              <path class="band" fill="url(#satin)" d="M171 146h58v204h-58z"/>
               <g class="present-lid">
                 <rect x="43" y="119" width="314" height="70" rx="9" fill="url(#lid)"/>
                 <path fill="url(#satin)" d="M168 119h64v70h-64z"/>
-                <g class="ribbon">
-                <path fill="url(#bow)" d="M196 99Q146 125 119 207L102 179L72 183Q123 110 196 99M211 107Q277 99 331 173L304 168L292 195Q244 122 211 107"/>
-                <use href="#loop"/><use href="#loop" transform="translate(400 -4) scale(-1 1.04)"/>
+              </g>
+              <g class="ribbon">
+                <path fill="url(#bow)" d="M196 99Q146 125 119 207L102 179L72 183Q123 110 196 99"/>
+                <g class="loops"><use href="#loop"/><use href="#loop" transform="translate(400 -4) scale(-1 1.04)"/></g>
+                <path class="tail" fill="url(#bow)" d="M208 102Q297 110 353 234L322 220L306 252Q278 154 208 125Z"/>
                 <rect x="176" y="87" width="48" height="44" rx="15" fill="url(#satin)"/>
-                </g>
               </g>
             </svg>
+            <span class="gift-hint">Potiahni za stužku</span>
           </button>
-          <div class="gift-hint">Potiahni za stužku</div>
-          <div class="passes" hidden>
-            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-              <symbol id="kart" viewBox="0 0 180 106">
-                <g fill="none" stroke="#302039" stroke-width="6" stroke-linecap="round">
-                  <path d="M44 76L34 43M121 79L106 48M120 43L97 55M14 83H164"/>
-                  <path d="M6 57H27M15 45H23M145 73L156 63H168"/>
-                </g>
-                <path fill="currentColor" d="M41 76L49 45L78 43L94 63H124L140 52L161 73L123 85H45Z"/>
-                <path fill="#302039" d="M42 54L81 62L91 79H45ZM113 67L138 54L148 69H123Z"/>
-                <path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" d="M69 51L88 58L104 50"/>
-                <circle cx="107" cy="50" r="7" fill="#302039"/>
-                <path fill="#302039" d="M43 40C32 -4 94 -16 97 32L91 47H52Z"/>
-                <path fill="currentColor" d="M45 32C42 5 76 -5 90 18H69L61 32Z"/>
-                <path fill="#fff5df" d="M66 23H95L94 33H61ZM51 18L60 9H68L58 18Z"/>
-                <path d="M51 71H129L123 84H51Z" fill="currentColor"/>
-                <path fill="#fff5df" d="M68 73H111L107 79H64ZM114 73H120L116 79H110Z"/>
-                <g fill="#302039" stroke="#302039">
-                  <circle cx="38" cy="80" r="22"/><circle cx="141" cy="82" r="19"/>
-                  <circle cx="38" cy="80" r="10" fill="#fff4e1"/><circle cx="141" cy="82" r="9" fill="#fff4e1"/>
-                  <circle cx="38" cy="80" r="4"/><circle cx="141" cy="82" r="3"/>
-                </g>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+              <path id="shape-ty" d="M44 862Q44 823 109 725Q133 680 112 551L89 467L105 451Q95 340 48 235Q43 161 143 85Q239 15 406 25Q657 14 788 120Q920 205 970 419Q1002 622 882 765L829 853Q887 930 813 1002Q772 1050 699 1054Q646 1126 482 1185Q372 1241 265 1282Q131 1322 78 1176Q45 1095 44 862Z"/>
+              <clipPath id="cut-ty"><use href="#shape-ty"/></clipPath>
+              <symbol id="driver-ty" viewBox="0 0 1010 1320">
+                <use href="#shape-ty" stroke="#fff5df" stroke-width="53" stroke-linejoin="round"/>
+                <image href="grid/ty.webp" width="1181" height="1536" clip-path="url(#cut-ty)"/>
               </symbol>
-            </svg>
-            <article class="pass">
-              <div><small>Pre teba</small><strong>Motokáry</strong><span>Darčekový lístok</span></div>
-              <svg aria-hidden="true" viewBox="0 0 180 106"><use href="#kart"/></svg>
-              <b>01</b>
-            </article>
-            <article class="pass">
-              <div><small>Pre mňa</small><strong>Motokáry</strong><span>Darčekový lístok</span></div>
-              <svg aria-hidden="true" viewBox="0 0 180 106"><use href="#kart"/></svg>
-              <b>02</b>
-            </article>
+              <path id="shape-ja" d="M171 729Q131 680 143 627L129 590L158 547L197 517L230 491Q272 463 316 477Q369 458 406 445Q460 429 482 480L471 484Q455 450 405 469L478 500Q565 521 568 574L586 599L580 642L554 694L543 747L523 769Q525 848 489 878Q467 958 413 1001L375 1044Q353 1075 280 1050Q240 1027 199 929Q180 898 178 847Q153 840 151 800Q153 737 171 729Z"/>
+              <clipPath id="cut-ja"><use href="#shape-ja"/></clipPath>
+              <symbol id="driver-ja" viewBox="105 414 500 670">
+                <use href="#shape-ja" stroke="#fff5df" stroke-width="32" stroke-linejoin="round"/>
+                <image href="grid/ja.webp" width="709" height="1536" clip-path="url(#cut-ja)"/>
+              </symbol>
+
+          <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-opacity=".6"/></linearGradient>
+          <g id="tyre">
+ <circle r="41" fill="#12131a" stroke="#37383c" stroke-width="2"/>
+ <circle r="34" fill="none" stroke="#ffc448" stroke-width="2" stroke-opacity=".68"/>
+ <circle r="25" fill="#272932" stroke="#05080d" stroke-width="4"/>
+ <circle r="17" fill="#14171f" stroke="#494953" stroke-width="11"/>
+ <circle r="6" fill="#b5b4b1" stroke="#090913" stroke-width="3"/>
+</g>
+        </svg>
+        <div class="circuit" aria-hidden="true">
+          <canvas></canvas>
+          <div class="timing"><div class="lap">MONACO <span>1 / 1</span></div>
+            <div class="line" style="--team:#fc3458">MY DVAJA</div>
+            <div class="line" style="--team:#ff9000">L. NORRIS</div>
+            <div class="line" style="--team:#455cff">M. VERSTAPPEN</div>
           </div>
         </div>
+
+<svg class="formula max" style="color:#3152f6" viewBox="0 0 480 242" aria-hidden="true">
+ <ellipse cx="244" cy="231" rx="224" ry="9" fill="#11101c" opacity=".48"/>
+ <path fill="#101321" d="M18 146H38L60 193L445 210V219H36ZM8 114H59L54 151H13Z"/>
+ <path fill="currentColor" d="M9 112H62L52 140H13ZM46 189L91 151L166 107H195L221 145H315L439 185L463 206H410L344 184L303 213H82Z"/>
+ <path fill="url(#paint)" d="M46 189L91 151L166 107H195L221 145H315L439 185L463 206H410L344 184L303 213H82Z"/>
+ <path fill="#111827" d="M92 186L168 170H304L282 205H108ZM166 113H188V126H158ZM434 195L476 190V218H421Z"/>
+ <path fill="currentColor" d="M440 197L476 190V199L438 205Z"/>
+ <path fill="#101426" stroke="#d3d9dd" stroke-width="3" d="M204 145Q216 88 250 111L267 147Z"/>
+ <path fill="currentColor" d="M210 130Q228 93 251 119H229L224 130Z"/>
+ <path d="M100 197L132 150H310L331 169H182L143 197Z" fill="currentColor"/>
+ <path fill="none" stroke="#fff" stroke-width="4" d="M115 168L132 151H308L335 161L422 183"/>
+ <path fill="#101421" d="M278 154H308L321 169H257Z"/>
+ <text x="202" y="197" fill="white" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="26">VER</text>
+ <g transform="translate(83 187)"><use class="wheel" href="#tyre"/></g><g transform="translate(383 187)"><use class="wheel" href="#tyre"/></g>
+</svg>
+<svg class="formula lando" style="color:#ff8800" viewBox="0 0 480 242" aria-hidden="true">
+ <ellipse cx="244" cy="231" rx="224" ry="9" fill="#11101c" opacity=".48"/>
+ <path fill="#101321" d="M18 146H38L60 193L445 210V219H36ZM8 114H59L54 151H13Z"/>
+ <path fill="currentColor" d="M9 112H62L52 140H13ZM46 189L91 151L166 107H195L221 145H315L439 185L463 206H410L344 184L303 213H82Z"/>
+ <path fill="url(#paint)" d="M46 189L91 151L166 107H195L221 145H315L439 185L463 206H410L344 184L303 213H82Z"/>
+ <path fill="#111827" d="M92 186L168 170H304L282 205H108ZM166 113H188V126H158ZM434 195L476 190V218H421Z"/>
+ <path fill="currentColor" d="M440 197L476 190V199L438 205Z"/>
+ <path fill="#101426" stroke="#d3d9dd" stroke-width="3" d="M204 145Q216 88 250 111L267 147Z"/>
+ <path fill="currentColor" d="M210 130Q228 93 251 119H229L224 130Z"/>
+ <path d="M100 197L132 150H310L331 169H182L143 197Z" fill="currentColor"/>
+ <path fill="none" stroke="#fff" stroke-width="4" d="M115 168L132 151H308L335 161L422 183"/>
+ <path fill="#101421" d="M278 154H308L321 169H257Z"/>
+ <text x="202" y="197" fill="white" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="26">NOR</text>
+ <g transform="translate(83 187)"><use class="wheel" href="#tyre"/></g><g transform="translate(383 187)"><use class="wheel" href="#tyre"/></g>
+</svg>
+<svg class="formula us" style="color:#eb1539" viewBox="0 0 480 242" aria-hidden="true">
+ <ellipse cx="244" cy="231" rx="224" ry="9" fill="#11101c" opacity=".48"/>
+ <path fill="#101321" d="M18 146H38L60 193L445 210V219H36ZM8 114H59L54 151H13Z"/>
+ <path fill="currentColor" d="M9 112H62L52 140H13ZM46 189L91 151L166 107H195L221 145H315L439 185L463 206H410L344 184L303 213H82Z"/>
+ <path fill="url(#paint)" d="M46 189L91 151L166 107H195L221 145H315L439 185L463 206H410L344 184L303 213H82Z"/>
+ <path fill="#111827" d="M92 186L168 170H304L282 205H108ZM166 113H188V126H158ZM434 195L476 190V218H421Z"/>
+ <path fill="currentColor" d="M440 197L476 190V199L438 205Z"/>
+ <g class="couple">
+   <path fill="#201726" d="M166 151L173 114H225L249 152L257 116H302L320 153Z"/>
+   <use href="#driver-ja" x="119" y="9" width="127" height="129" transform="rotate(-7 182 127)"/>
+   <use href="#driver-ty" x="215" y="6" width="127" height="132" transform="rotate(-10 278 125)"/>
+ </g>
+ <path d="M100 197L132 150H310L331 169H182L143 197Z" fill="currentColor"/>
+ <path fill="none" stroke="#fff" stroke-width="4" d="M115 168L132 151H308L335 161L422 183"/>
+ <path fill="#101421" d="M278 154H308L321 169H257Z"/>
+ <text x="202" y="197" fill="white" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="26">TY + JA</text>
+ <g transform="translate(83 187)"><use class="wheel" href="#tyre"/></g><g transform="translate(383 187)"><use class="wheel" href="#tyre"/></g>
+</svg>
+        <section class="prize" hidden>
+          <img class="port-view" src="grid/port.webp" alt="">
+          <div class="port-credit"><a href="https://commons.wikimedia.org/wiki/File:Monte-Carlo_harbour_at_night.jpg" target="_blank" rel="noopener">© FromMorningToMidnight</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" title="Fotografia prístavu, zmenšená a stmavená">CC BY-SA 4.0</a></div>
+          <h2 tabindex="-1">Máme lístky na ďalšie kolo <em>v Závažnej Porube!</em></h2>
+          <div class="tickets"><article class="voucher">
+ <div class="print"><div class="issuer"><span>MONACO <i>Grand Prix</i></span><small>GOKART</small></div>
+ <strong>DARČEKOVÝ LÍSTOK</strong>
+ <div class="venue">Liptovský Mikuláš · Závažná Poruba</div>
+ <div class="details">MOTOKÁROVÁ HALA <b>1 OSOBA</b></div></div>
+ <div class="stub">Č. 0001<div></div> MGP / LM</div></article><article class="voucher">
+ <div class="print"><div class="issuer"><span>MONACO <i>Grand Prix</i></span><small>GOKART</small></div>
+ <strong>DARČEKOVÝ LÍSTOK</strong>
+ <div class="venue">Liptovský Mikuláš · Závažná Poruba</div>
+ <div class="details">MOTOKÁROVÁ HALA <b>1 OSOBA</b></div></div>
+ <div class="stub">Č. 0002<div></div> MGP / LM</div></article></div>
+          <div class="prints"><img src="grid/finish.png" alt="Dve motokáry na štarte"><img src="grid/arena.png" alt="Trať Monaco Grand Prix v Závažnej Porube"></div>
+
+          <svg class="podium" viewBox="0 0 540 407" role="img" aria-label="My dvaja spolu na prvom mieste s víťazným pohárom">
+            <defs>
+              <linearGradient id="suit"><stop stop-color="#aa122a"/><stop offset=".45" stop-color="#ff424e"/><stop offset="1" stop-color="#ad102d"/></linearGradient>
+              <linearGradient id="gold"><stop stop-color="#ab6820"/><stop offset=".29" stop-color="#fff5a8"/><stop offset=".54" stop-color="#eba745"/><stop offset=".87" stop-color="#ffe18b"/><stop offset="1" stop-color="#a86627"/></linearGradient>
+            </defs>
+            <g class="winners">
+
+              <g transform="translate(115 0)">
+                <g transform="translate(0 0) scale(1 1)">
+                  <path d="M37 145L-2 124L-34 74M100 144L126 182L154 178" fill="none" stroke="#181920" stroke-width="36" stroke-linejoin="round"/>
+                  <path d="M37 145L-2 124L-34 74M100 144L126 182L154 178" fill="none" stroke="url(#suit)" stroke-width="29" stroke-linejoin="round"/>
+                  <path d="M-39 97L-9 78M-34 105L-3 86" stroke="#fff4e3" stroke-width="5"/>
+                  <path fill="#181920" stroke="#ffeed2" stroke-width="2" d="M-49 83L-58 63Q-62 56 -56 52L-36 43Q-28 41 -25 51L-21 59L-18 50Q-12 47 -10 54L-12 74L-39 91Z"/>
+                  <path d="M-52 62L-34 55M-41 76L-25 69" stroke="#ecebea" stroke-width="4"/>
+                  <path fill="#13141a" d="M25 201H113L118 283H80L67 233L57 283H17Z"/>
+                  <path fill="#de2437" d="M27 212H40L33 273H20ZM100 212H111L117 273H105Z"/>
+                  <path fill="#13141a" d="M17 271H55V297H-3Q-6 279 17 271M81 271H118L137 286V297H81Z"/>
+                  <path fill="url(#suit)" stroke="#261820" stroke-width="3" d="M21 136Q69 109 118 136L108 207H29Z"/>
+                  <path d="M22 147L68 173L116 147M30 198H108" fill="none" stroke="#fff6e2" stroke-width="8"/>
+                  <path d="M68 134V204" stroke="#741223" stroke-width="2"/>
+                  <path fill="#181920" d="M30 201H108V216H30Z"/>
+                </g>
+                <use href="#driver-ja" x="-9" width="154" height="148" transform="rotate(6 68 113)"/>
+              </g>
+              <g transform="translate(287 0)">
+                <g transform="translate(138 0) scale(-1 1)">
+                  <path d="M37 145L-2 124L-34 74M100 144L126 182L154 178" fill="none" stroke="#181920" stroke-width="36" stroke-linejoin="round"/>
+                  <path d="M37 145L-2 124L-34 74M100 144L126 182L154 178" fill="none" stroke="url(#suit)" stroke-width="29" stroke-linejoin="round"/>
+                  <path d="M-39 97L-9 78M-34 105L-3 86" stroke="#fff4e3" stroke-width="5"/>
+                  <path fill="#181920" stroke="#ffeed2" stroke-width="2" d="M-49 83L-58 63Q-62 56 -56 52L-36 43Q-28 41 -25 51L-21 59L-18 50Q-12 47 -10 54L-12 74L-39 91Z"/>
+                  <path d="M-52 62L-34 55M-41 76L-25 69" stroke="#ecebea" stroke-width="4"/>
+                  <path fill="#13141a" d="M25 201H113L118 283H80L67 233L57 283H17Z"/>
+                  <path fill="#de2437" d="M27 212H40L33 273H20ZM100 212H111L117 273H105Z"/>
+                  <path fill="#13141a" d="M17 271H55V297H-3Q-6 279 17 271M81 271H118L137 286V297H81Z"/>
+                  <path fill="url(#suit)" stroke="#261820" stroke-width="3" d="M21 136Q69 109 118 136L108 207H29Z"/>
+                  <path d="M22 147L68 173L116 147M30 198H108" fill="none" stroke="#fff6e2" stroke-width="8"/>
+                  <path d="M68 134V204" stroke="#741223" stroke-width="2"/>
+                  <path fill="#181920" d="M30 201H108V216H30Z"/>
+                </g>
+                <use href="#driver-ty" x="-9" width="154" height="148" transform="rotate(-9 68 113)"/>
+              </g>
+              <g transform="translate(270 130)">
+                <path d="M-38 12H-65Q-64 61 -21 61M38 12H65Q64 61 21 61" stroke="url(#gold)" stroke-width="9" fill="none"/>
+                <path d="M-46 0H46Q43 69 8 73V95L33 103V111H-33V103L-8 95V73Q-43 69 -46 0" fill="url(#gold)"/>
+                <path fill="#69411e" d="M0 15L5 27L18 28L8 37L11 50L0 43L-11 50L-8 37L-18 28L-5 27Z"/>
+                <rect x="-41" y="108" width="82" height="18" rx="3" fill="#14161d"/>
+                <path d="M-18 117H18" stroke="#fdd77e" stroke-width="8"/>
+                <g fill="#22232d" stroke="#fff2e4" stroke-width="3"><rect x="-61" y="42" width="31" height="31" rx="11"/><rect x="30" y="42" width="31" height="31" rx="11"/></g>
+              </g>
+            </g>
+            <path fill="#3e4148" d="M0 337H540V405H0Z"/>
+            <path fill="#99999a" d="M0 337L20 329H517L540 337Z"/>
+            <path fill="url(#suit)" d="M92 296H448V405H92Z"/>
+            <path fill="#ff827a" d="M92 296L112 288H428L448 296Z"/>
+            <g fill="#fff" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic">
+              <text x="270" y="382" font-size="97">1</text>
+              <text x="46" y="388" font-size="49">2</text><text x="493" y="388" font-size="49">3</text>
+            </g>
+          </svg>
+          <div class="location">
+            <a href="https://www.openstreetmap.org/?mlat=49.0658676&amp;mlon=19.6538118#map=17/49.0658676/19.6538118" target="_blank" rel="noopener" aria-label="Otvoriť polohu motokárovej haly v Závažnej Porube">
+              <svg viewBox="-83 10 332 196" aria-hidden="true">
+                <image href="grid/mikulas.png" x="-256" width="256" height="256"/>
+                <image href="grid/poruba.png" width="256" height="256"/>
+                <path fill="#cf1635" stroke="white" stroke-width="2" d="M158 132Q138 108 138 97A20 20 0 1 1 178 97Q178 108 158 132"/>
+                <circle cx="158" cy="97" r="7" fill="#fff"/>
+              </svg>
+              <strong>Závažná Poruba ↗</strong>
+            </a>
+            <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+          </div>
+          <button type="button" class="again">↻ &nbsp; Zopakovať preteky</button>
+        </section>
+        <audio preload="auto" src="grid/monaco.wav"></audio>
       </main>
     </template>
 
@@ -1681,6 +1805,7 @@
       ZOEAS ZOMBI ZONAL ZONED ZONER ZONES ZONKS ZOOID ZOOKS ZOOMS ZOONS ZOOTY ZORIL ZORIS ZOWIE ZYMES
     </script>
 
+    <script src="grid/race.js"></script>
     <script>
       const accessPin = '1802';
       const panel = document.getElementById('pin-panel');
@@ -1722,74 +1847,7 @@
       ];
 
       function showGift(currentPage) {
-        const gift = giftTemplate.content.firstElementChild.cloneNode(true);
-        const box = gift.querySelector('.present');
-        const ribbon = box.querySelector('.ribbon');
-        const heading = gift.querySelector('h1');
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        currentPage.replaceWith(gift);
-        addFloralDetails(gift, true);
-        heading.focus({preventScroll: true});
-        window.scrollTo(0, 0);
-
-        let drag = null;
-        function openGift() {
-          if (box.disabled) return;
-          drag = null;
-          box.disabled = true;
-          gift.classList.remove('pulling');
-          gift.classList.add('unwrapping');
-          updateMusicVolume();
-          // Wait for the lid and the short lift before holding the tickets in place.
-          const tips = box.querySelector('.ticket-tips');
-          Promise.allSettled(tips.getAnimations().map(a => a.finished)).then(() => {
-            setTimeout(() => {
-              gift.classList.add('opened');
-              heading.innerHTML = 'Ideme na <em>motokáry!</em>';
-              heading.setAttribute('aria-label', 'Ideme na motokáry! Dva darčekové lístky, pre teba a pre mňa.');
-              gift.querySelector('.passes').hidden = false;
-              heading.focus({preventScroll: true});
-              celebrate(gift, 28);
-            }, 2000);
-          });
-        }
-
-        box.addEventListener('pointerdown', event => {
-          if (box.disabled || drag || !event.isPrimary || event.button !== 0) return;
-          const rect = box.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-          if (!(x > .17 && x < .83 && y < .56 || Math.abs(x - .5) < .11 && y < .93)) return;
-          drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: rect.width };
-          box.setPointerCapture(event.pointerId);
-          gift.classList.add('pulling');
-          updateMusicVolume();
-        });
-        function pull(event) {
-          if (event.pointerId !== drag?.id) return;
-          const dx = event.clientX - drag.x;
-          const dy = event.clientY - drag.y;
-          const distance = Math.hypot(dx, dy);
-          const progress = Math.min(1, distance / (drag.width * .19));
-          if (!reduced.matches) {
-            ribbon.style.transform = 'translate(' + dx * 280 / drag.width + 'px,' + dy * 280 / drag.width
-              + 'px) rotate(' + dx * 32 / drag.width + 'deg) scale(' + (1 + progress * .08) + ')';
-          }
-          if (progress === 1) openGift();
-        }
-        box.addEventListener('pointermove', pull);
-        box.addEventListener('pointerup', pull);
-        box.addEventListener('lostpointercapture', () => {
-          if (!drag) return;
-          drag = null;
-          gift.classList.remove('pulling');
-          ribbon.style.transform = '';
-          updateMusicVolume();
-        });
-        // Keyboard and assistive activation do not generate a pointer drag.
-        box.addEventListener('click', event => {
-          if (event.detail === 0) openGift();
-        });
+        startGrandPrix(currentPage, giftTemplate, addFloralDetails, updateMusicVolume, celebrate);
       }
 
       function celebrate(page, count = 54) {
