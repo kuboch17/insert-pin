@@ -88,6 +88,62 @@ function monacoHarbour(canvas) {
     if(!back){back=paint(false);quay=paint(true)}
   }
   resize();
+  // Paint a long, seamless stretch of the circuit once. Only the road and
+  // finish stripe move at full camera speed; the near kerb sweeps by faster.
+  function trackLayer(near) {
+    const strip=document.createElement('canvas');
+    strip.width=3600; strip.height=near?60:444;
+    const c=strip.getContext('2d');
+    const box=(color,...args)=>{c.fillStyle=color;c.fillRect(...args)};
+    if(near){
+      for(let x=0;x<3600;x+=900){
+        c.save();c.transform(1,0,-.8,1,x+80,0);
+        box('#dfaaa088',0,0,410,39);
+        box('#67354175',410,0,9,39);
+        box('#c9958877',525,0,92,39);
+        c.restore();
+      }
+      return strip;
+    }
+    // Long, feathered streaks travel with the road instead of flickering
+    // randomly between frames.
+    for(let i=0;i<270;i++){
+      const x=rand()*3420,y=104+rand()*336;
+      const length=36+rand()*142;
+      const fade=c.createLinearGradient(x,0,x+length,0);
+      fade.addColorStop(0,'transparent');
+      fade.addColorStop(.4,i%3?'#1d233354':'#a9b5c134');
+      fade.addColorStop(1,'transparent');
+      box(fade,x,y,length,1+rand()*3);
+    }
+    for(let x=0;x<3600;x+=1200){
+      box('#d7dcde70',x+70,267,400,6);
+      box('#d7dcde64',x+210,364,270,5);
+      box('#d7dcde64',x+210,364,6,46);
+      box('#d7dcde64',x+210,405,270,5);
+      box('#d7dcde55',x+773,146,224,4);
+      box('#d7dcde55',x+773,146,5,39);
+      box('#d7dcde55',x+773,181,224,4);
+      box('#1b273d',x+24,8,7,60);
+      c.fillStyle='#cedbe6b8';c.font='italic 900 46px Arial';
+      c.fillText('MONACO',x+96,54);
+      c.fillStyle='#ffa488a8';c.fillText('GP',x+336,54);
+      for(let j=0;j<3;j++){
+        c.save();c.translate(x+966+j*49,34);
+        c.beginPath();c.moveTo(0,-18);c.lineTo(26,0);c.lineTo(0,18);
+        c.lineWidth=9;c.strokeStyle='#e2dace80';c.stroke();c.restore();
+      }
+    }
+    for(const x of [560,2510]){
+      c.save();c.transform(1,0,.54,1,x,0);
+      const shade=c.createLinearGradient(0,0,256,0);
+      shade.addColorStop(0,'transparent');shade.addColorStop(.22,'#111a2b3a');
+      shade.addColorStop(.82,'#111a2b3a');shade.addColorStop(1,'transparent');
+      box(shade,0,0,256,444);c.restore();
+    }
+    return strip;
+  }
+  const road=trackLayer(false), kerb=trackLayer(true);
   return (distance,finish)=>{
     if(!canvas.clientWidth||!canvas.clientHeight)return;
     if(w!==canvas.clientWidth||h!==canvas.clientHeight)resize();
@@ -99,7 +155,7 @@ function monacoHarbour(canvas) {
     const sky=ctx.createLinearGradient(0,0,0,h*.45);
     sky.addColorStop(0,'#52b9e8');sky.addColorStop(1,'#fff6d8');
     ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-    strip(back,.025);strip(quay,.115);
+    strip(back,.038);strip(quay,.17);
     ctx.save();ctx.scale(scale,scale);
     const span=w/scale, offset=distance/scale;
     const rect=(color,...args)=>{ctx.fillStyle=color;ctx.fillRect(...args)};
@@ -117,10 +173,12 @@ function monacoHarbour(canvas) {
     rect('#c8c7be',0,1129,span,10);
     rect('#a64d51',0,1139,span,39);
     rect('#266f72',0,1178,span,22);
-    for(let x=-offset%1500;x<span;x+=1500){
-      rect('#dce5eb33',x,948,330,5);
-      rect('#12293c55',x,693,7,63);
-    }
+    for(let x=-(offset*.82)%road.width;x<span;x+=road.width)
+      ctx.drawImage(road,0,0,road.width,79,x,686,road.width,79);
+    for(let x=-offset%road.width;x<span;x+=road.width)
+      ctx.drawImage(road,0,79,road.width,365,x,765,road.width,365);
+    for(let x=-(offset*1.23)%kerb.width;x<span;x+=kerb.width)
+      ctx.drawImage(kerb,x,1139);
     if(finish<span+150&&finish>-150) {
       for(let i=0;i<15;i++)for(let j=0;j<4;j++)rect((i+j)%2?'white':'#10131c',finish+j*24,783+i*24,25,25);
       rect('#16202b',finish,342,17,444);rect('#16202b',finish-126,341,264,83);
@@ -139,7 +197,7 @@ function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const cars=['.us','.lando','.max'].map(get);
   const rows=[...root.querySelectorAll('.line')];
-  let drag=null,started=false;
+  let drag=null,started=false,stopHarbour;
   box.focus({preventScroll:true});window.scrollTo(0,0);
   const original=tail.getAttribute('d');
   function tug(x,y,p) {
@@ -167,7 +225,7 @@ function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
     box.style.cssText='';musicVolume();
   };
   box.onclick=e=>{if(e.detail===0)launch()};
-  get('.again').onclick=()=>{sound.pause();startGrandPrix(root,template,flowers,musicVolume,celebrate)};
+  get('.again').onclick=()=>{stopHarbour?.();sound.pause();startGrandPrix(root,template,flowers,musicVolume,celebrate)};
   function launch(){
     if(started)return;
     started=true;drag=null;box.disabled=true;
@@ -185,7 +243,9 @@ function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
       const progress=ease((t-.58)/1.56);
       const exit=ease((t-11.35)/1.16);
       // Slow the tracking shot at the flag. Keep the finish stripe locked to the asphalt.
-      const travel=t=>.78*Math.max(0,t-1.6)-.50*Math.max(0,t-10.14)+.36*Math.max(0,t-11.78);
+      // Accelerate on each pass, then hold the finish in view.
+      const travel=t=>.88*Math.max(0,t-1.6)-.60*Math.max(0,t-10.14)
+        +.36*Math.max(0,t-11.78)+.29*ease((t-3.5)/2.6)+.33*ease((t-6.95)/2.5);
       const distance=w*travel(t);
       const line=w*(travel(11.05)-travel(t)+.63)+Math.min(w*.37,h*.71)*.49;
       paint(distance,line*1200/h);
@@ -220,7 +280,17 @@ function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
   function finish(){
     root.classList.add('finished');
     stage.hidden=true;get('.prize').hidden=false;
+    stopHarbour=drawVictoryHarbour(get('.port-view'),reduced);
     get('h2').focus({preventScroll:true});
-    if(!reduced.matches)celebrate(root,22);
+    const viewer=get('.voucher-view');
+    const pair=get('.voucher-pair');
+    for(const card of root.querySelectorAll('.tickets .winter-card')){
+      pair.append(card.cloneNode(true));
+    }
+    get('.tickets').onclick=()=>viewer.showModal();
+    get('.voucher-close').onclick=()=>viewer.close();
+    viewer.onclick=event=>{
+      if(event.target===viewer) viewer.close();
+    };
   }
 }

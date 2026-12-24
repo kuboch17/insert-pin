@@ -1276,23 +1276,46 @@
  <g transform="translate(83 187)"><use class="wheel" href="#tyre"/></g><g transform="translate(383 187)"><use class="wheel" href="#tyre"/></g>
 </svg>
         <section class="prize" hidden>
-          <img class="port-view" src="grid/port.webp" alt="">
-          <div class="port-credit"><a href="https://commons.wikimedia.org/wiki/File:Monte-Carlo_harbour_at_night.jpg" target="_blank" rel="noopener">© FromMorningToMidnight</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" title="Fotografia prístavu, zmenšená a stmavená">CC BY-SA 4.0</a></div>
+          <canvas class="port-view" aria-hidden="true"></canvas>
           <h2 tabindex="-1">Máme lístky na ďalšie kolo <em>v Závažnej Porube!</em></h2>
-          <div class="tickets"><article class="voucher">
- <div class="print"><div class="issuer"><span>MONACO <i>Grand Prix</i></span><small>GOKART</small></div>
- <strong>DARČEKOVÝ LÍSTOK</strong>
- <div class="venue">Liptovský Mikuláš · Závažná Poruba</div>
- <div class="details">MOTOKÁROVÁ HALA <b>1 OSOBA</b></div></div>
- <div class="stub">Č. 0001<div></div> MGP / LM</div></article><article class="voucher">
- <div class="print"><div class="issuer"><span>MONACO <i>Grand Prix</i></span><small>GOKART</small></div>
- <strong>DARČEKOVÝ LÍSTOK</strong>
- <div class="venue">Liptovský Mikuláš · Závažná Poruba</div>
- <div class="details">MOTOKÁROVÁ HALA <b>1 OSOBA</b></div></div>
- <div class="stub">Č. 0002<div></div> MGP / LM</div></article></div>
+          <button type="button" class="tickets" aria-haspopup="dialog" aria-label="Zväčšiť obidve poukážky">
+
+              <span class="winter-card">
+                <img src="grid/winter.webp" alt="">
+                <span class="winter-copy">
+                  <span class="winter-track">MONACO GRAND PRIX</span>
+                  <strong>DARČEKOVÝ<br><i>POUKAZ</i></strong>
+                  <span class="winter-rides">2 jazdy <small>po 8 minút</small></span>
+                  <span class="winter-place">Liptovský Mikuláš · Závažná Poruba</span>
+                </span>
+                <span class="winter-foot">
+                  <b>Pre teba</b>
+                  <span>Od <time datetime="2026-12-24">24. 12. 2026</time></span>
+                </span>
+              </span>
+              <span class="winter-card">
+                <img src="grid/winter.webp" alt="">
+                <span class="winter-copy">
+                  <span class="winter-track">MONACO GRAND PRIX</span>
+                  <strong>DARČEKOVÝ<br><i>POUKAZ</i></strong>
+                  <span class="winter-rides">2 jazdy <small>po 8 minút</small></span>
+                  <span class="winter-place">Liptovský Mikuláš · Závažná Poruba</span>
+                </span>
+                <span class="winter-foot">
+                  <b>Pre mňa</b>
+                  <span>Od <time datetime="2026-12-24">24. 12. 2026</time></span>
+                </span>
+              </span>
+            <span class="enlarge">Zväčšiť ↗</span>
+          </button>
+          <dialog class="voucher-view" aria-label="Vianočné poukážky na motokáry">
+            <button type="button" class="voucher-close" aria-label="Zavrieť poukážky" autofocus>×</button>
+            <div class="voucher-pair"></div>
+            <p>Osobné pozvanie na spoločnú jazdu. Na uplatnenie v hale treba originálny poukaz.</p>
+          </dialog>
           <div class="prints"><img src="grid/finish.png" alt="Dve motokáry na štarte"><img src="grid/arena.png" alt="Trať Monaco Grand Prix v Závažnej Porube"></div>
 
-          <svg class="podium" viewBox="0 0 540 407" role="img" aria-label="My dvaja spolu na prvom mieste s víťazným pohárom">
+          <svg overflow="visible" class="podium" viewBox="0 0 540 407" role="img" aria-label="My dvaja spolu na prvom mieste s víťazným pohárom">
             <defs>
               <linearGradient id="suit"><stop stop-color="#aa122a"/><stop offset=".45" stop-color="#ff424e"/><stop offset="1" stop-color="#ad102d"/></linearGradient>
               <linearGradient id="gold"><stop stop-color="#ab6820"/><stop offset=".29" stop-color="#fff5a8"/><stop offset=".54" stop-color="#eba745"/><stop offset=".87" stop-color="#ffe18b"/><stop offset="1" stop-color="#a86627"/></linearGradient>
@@ -1314,7 +1337,7 @@
                   <path d="M68 134V204" stroke="#741223" stroke-width="2"/>
                   <path fill="#181920" d="M30 201H108V216H30Z"/>
                 </g>
-                <use href="#driver-ja" x="-9" width="154" height="148" transform="rotate(6 68 113)"/>
+                <use href="#driver-ja" x="-19" y="-17" width="174" height="166" transform="rotate(6 68 113)"/>
               </g>
               <g transform="translate(287 0)">
                 <g transform="translate(138 0) scale(-1 1)">
@@ -1331,7 +1354,7 @@
                   <path d="M68 134V204" stroke="#741223" stroke-width="2"/>
                   <path fill="#181920" d="M30 201H108V216H30Z"/>
                 </g>
-                <use href="#driver-ty" x="-9" width="154" height="148" transform="rotate(-9 68 113)"/>
+                <use href="#driver-ty" x="-19" y="-17" width="174" height="166" transform="rotate(-9 68 113)"/>
               </g>
               <g transform="translate(270 130)">
                 <path d="M-38 12H-65Q-64 61 -21 61M38 12H65Q64 61 21 61" stroke="url(#gold)" stroke-width="9" fill="none"/>
@@ -1805,6 +1828,7 @@
       ZOEAS ZOMBI ZONAL ZONED ZONER ZONES ZONKS ZOOID ZOOKS ZOOMS ZOONS ZOOTY ZORIL ZORIS ZOWIE ZYMES
     </script>
 
+    <script src="grid/podium.js"></script>
     <script src="grid/race.js"></script>
     <script>
       const accessPin = '1802';
