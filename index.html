@@ -1154,8 +1154,7 @@
       <main class="gift-page">
         <div class="gift-stage">
           <h1 tabindex="-1">Ešte niečo <em>pre teba</em></h1>
-          <div class="gift-aura" aria-hidden="true"></div>
-          <button class="present" aria-label="Rozbaliť darček" type="button">
+          <button class="present" aria-label="Potiahni za stužku alebo stlač Enter" type="button">
             <svg viewBox="0 0 400 380" aria-hidden="true">
               <defs>
                 <linearGradient id="wrap" x2=".3" y2="1">
@@ -1170,10 +1169,6 @@
                 <linearGradient id="bow" x1=".2" y1="0" x2=".8" y2="1">
                   <stop stop-color="#fff5c3"/><stop offset=".38" stop-color="#ffc465"/><stop offset=".64" stop-color="#ffdf94"/><stop offset="1" stop-color="#d57a3f"/>
                 </linearGradient>
-                <pattern id="stars" width="50" height="48" patternUnits="userSpaceOnUse">
-                  <path fill="#ffe5c7" d="M12 6q0 8 6 8-6 0-6 8 0-8-6-8 6 0 6-8"/>
-                  <circle cx="37" cy="36" r="2" fill="#ffe5c7"/>
-                </pattern>
                 <g id="loop">
                   <path fill="url(#bow)" d="M203 119C181 65 139 5 103 29Q87 39 80 77C75 116 147 130 203 119Z"/>
                   <path fill="#ac4d32" d="M193 116C157 86 99 53 89 79C81 104 144 123 193 116Z"/>
@@ -1182,42 +1177,36 @@
                 </g>
               </defs>
               <ellipse cx="200" cy="350" rx="162" ry="15" fill="#3b0d38" opacity=".27"/>
+              <path class="inside" d="M61 149L90 106H310L339 149Z" fill="#792042"/>
+              <g class="ticket-tips">
+                <g transform="translate(88 126)">
+                  <rect width="105" height="190" rx="8" fill="#fff3db"/>
+                  <path fill="#ff9aab" d="M0 9Q0 0 9 0H96Q105 0 105 9V17H0Z"/>
+                  <path d="M8 9H96" stroke="#791f40" stroke-width="4" stroke-dasharray="4 4"/>
+                </g>
+                <g transform="translate(207 126)">
+                  <rect width="105" height="190" rx="8" fill="#fff3db"/>
+                  <path fill="#c7b1fa" d="M0 9Q0 0 9 0H96Q105 0 105 9V17H0Z"/>
+                  <path d="M8 9H96" stroke="#43243c" stroke-width="4" stroke-dasharray="4 4"/>
+                </g>
+              </g>
               <g class="parcel">
                 <rect x="61" y="146" width="278" height="204" rx="11" fill="url(#wrap)"/>
-                <rect x="61" y="146" width="278" height="204" rx="11" fill="url(#stars)" opacity=".55"/>
-                <path fill="url(#satin)" d="M171 146h58v204h-58z"/>
-                <path fill="#780f3d" opacity=".23" d="M61 157h278v42l-278 9z"/>
-                <path d="M61 149L90 106H310L339 149Z" fill="#822046"/>
-            <path d="M61 149L90 106H310L339 149Z" fill="#ffe397" opacity=".55"/>
-            <path d="M65 149H335" stroke="#80204a" stroke-width="9" stroke-linecap="round"/>
-            <g class="gift-love" fill="#ffe6aa">
-              <path d="M200 86C145 46 182 18 200 44C218 18 255 46 200 86"/>
-              <path d="M139 98C107 75 129 59 139 74C149 59 171 75 139 98"/>
-              <path d="M260 92C228 69 250 53 260 68C270 53 292 69 260 92"/>
-            </g>
+                <path class="ribbon-band" fill="url(#satin)" d="M171 146h58v204h-58z"/>
+                <path class="lid-shadow" fill="#780f3d" opacity=".23" d="M61 157h278v42l-278 9z"/>
               </g>
               <g class="present-lid">
                 <rect x="43" y="119" width="314" height="70" rx="9" fill="url(#lid)"/>
-                <rect x="43" y="119" width="314" height="70" rx="9" fill="url(#stars)" opacity=".5"/>
                 <path fill="url(#satin)" d="M168 119h64v70h-64z"/>
+                <g class="ribbon">
                 <path fill="url(#bow)" d="M196 99Q146 125 119 207L102 179L72 183Q123 110 196 99M211 107Q277 99 331 173L304 168L292 195Q244 122 211 107"/>
                 <use href="#loop"/><use href="#loop" transform="translate(400 -4) scale(-1 1.04)"/>
                 <rect x="176" y="87" width="48" height="44" rx="15" fill="url(#satin)"/>
-                <g class="heart-tag">
-                  <path d="M220 117Q268 131 278 210" fill="none" stroke="#fff1c7" stroke-width="3"/>
-                  <g transform="translate(276 217) rotate(14)">
-                    <path d="M0 39C-87 -11 -26 -51 0 -21C26 -51 87 -11 0 39" fill="#fff3dd"/>
-                    <circle cy="-11" r="3" fill="#b95245"/>
-                    <path d="M0 18C-32 -1 -9 -12 0 -2C9 -12 32 -1 0 18" fill="#dd355d"/>
-                  </g>
                 </g>
               </g>
             </svg>
           </button>
-          <div class="gift-hint">
-            <div class="gift-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
-            <p role="status">Klikni na darček päťkrát</p>
-          </div>
+          <div class="gift-hint">Potiahni za stužku</div>
           <div class="passes" hidden>
             <svg width="0" height="0" style="position:absolute" aria-hidden="true">
               <symbol id="kart" viewBox="0 0 180 106">
@@ -1735,49 +1724,71 @@
       function showGift(currentPage) {
         const gift = giftTemplate.content.firstElementChild.cloneNode(true);
         const box = gift.querySelector('.present');
-        const lid = gift.querySelector('.present-lid');
-        const hearts = gift.querySelectorAll('.gift-hearts i');
+        const ribbon = box.querySelector('.ribbon');
         const heading = gift.querySelector('h1');
-        const remaining = ['Ešte štyrikrát', 'Ešte trikrát', 'Ešte dvakrát', 'Už len raz!'];
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        let clicks = 0;
         currentPage.replaceWith(gift);
         addFloralDetails(gift, true);
-        const stage = gift.querySelector('.gift-stage');
-        [[17,36],[79,27],[21,66],[86,55],[11,50],[74,70],[31,24],[90,41]].forEach(([x, y], i) => {
-          const star = document.createElement('span');
-          star.className = 'gift-star';
-          star.setAttribute('aria-hidden', 'true');
-          star.textContent = '✦';
-          star.style.cssText = 'left:' + x + '%;top:' + y + '%;animation-delay:-' + i * .73 + 's';
-          stage.prepend(star);
-        });
         heading.focus({preventScroll: true});
         window.scrollTo(0, 0);
-        box.addEventListener('click', () => {
-          if (clicks >= hearts.length) return;
-          hearts[clicks++].classList.add('lit');
-          if (clicks === hearts.length) {
-            box.disabled = true;
-            gift.classList.add('opened');
-            heading.innerHTML = 'Ideme na <em>motokáry!</em>';
-            heading.setAttribute('aria-label', 'Ideme na motokáry! Dva darčekové lístky, pre teba a pre mňa.');
-            gift.querySelector('.passes').hidden = false;
-            heading.focus({preventScroll: true});
-            celebrate(gift);
-            return;
+
+        let drag = null;
+        function openGift() {
+          if (box.disabled) return;
+          drag = null;
+          box.disabled = true;
+          gift.classList.remove('pulling');
+          gift.classList.add('unwrapping');
+          updateMusicVolume();
+          // Wait for the lid and the short lift before holding the tickets in place.
+          const tips = box.querySelector('.ticket-tips');
+          Promise.allSettled(tips.getAnimations().map(a => a.finished)).then(() => {
+            setTimeout(() => {
+              gift.classList.add('opened');
+              heading.innerHTML = 'Ideme na <em>motokáry!</em>';
+              heading.setAttribute('aria-label', 'Ideme na motokáry! Dva darčekové lístky, pre teba a pre mňa.');
+              gift.querySelector('.passes').hidden = false;
+              heading.focus({preventScroll: true});
+              celebrate(gift, 28);
+            }, 2000);
+          });
+        }
+
+        box.addEventListener('pointerdown', event => {
+          if (box.disabled || drag || !event.isPrimary || event.button !== 0) return;
+          const rect = box.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          if (!(x > .17 && x < .83 && y < .56 || Math.abs(x - .5) < .11 && y < .93)) return;
+          drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: rect.width };
+          box.setPointerCapture(event.pointerId);
+          gift.classList.add('pulling');
+          updateMusicVolume();
+        });
+        function pull(event) {
+          if (event.pointerId !== drag?.id) return;
+          const dx = event.clientX - drag.x;
+          const dy = event.clientY - drag.y;
+          const distance = Math.hypot(dx, dy);
+          const progress = Math.min(1, distance / (drag.width * .19));
+          if (!reduced.matches) {
+            ribbon.style.transform = 'translate(' + dx * 280 / drag.width + 'px,' + dy * 280 / drag.width
+              + 'px) rotate(' + dx * 32 / drag.width + 'deg) scale(' + (1 + progress * .08) + ')';
           }
-          gift.querySelector('.gift-hint p').textContent = remaining[clicks - 1];
-          lid.style.setProperty('--lift', -clicks * 1.4 + '%');
-          if (reduced.matches) return;
-          const tilt = (clicks % 2 ? 1 : -1) * (2 + clicks);
-          box.animate([
-            { transform: 'scale(1)' },
-            { transform: 'scale(1.055,.91) rotate(' + tilt + 'deg)', offset: .24 },
-            { transform: 'translateY(-5%) scale(.96,1.05) rotate(' + -tilt + 'deg)', offset: .57 },
-            { transform: 'scale(1)' },
-          ], { duration: 440, easing: 'ease-out' });
-          celebrate(gift, 10);
+          if (progress === 1) openGift();
+        }
+        box.addEventListener('pointermove', pull);
+        box.addEventListener('pointerup', pull);
+        box.addEventListener('lostpointercapture', () => {
+          if (!drag) return;
+          drag = null;
+          gift.classList.remove('pulling');
+          ribbon.style.transform = '';
+          updateMusicVolume();
+        });
+        // Keyboard and assistive activation do not generate a pointer drag.
+        box.addEventListener('click', event => {
+          if (event.detail === 0) openGift();
         });
       }
 
@@ -1849,7 +1860,8 @@
         const normal = track.dataset.intro
           ? Math.max(.5, Math.min(1, 1 - (track.currentTime - introStart - 5) / 10))
           : .5;
-        track.volume = quiet ? normal * .12 : normal;
+        const opening = document.querySelector('.gift-page:is(.pulling, .unwrapping)');
+        track.volume = opening ? .15 : quiet ? normal * .12 : normal;
         track.muted = Boolean(quiet && track.volume > .15);
       }
 
@@ -2039,6 +2051,8 @@
             const randomIndex = Math.floor(Math.random() * (index + 1));
             [remainingWords[index], remainingWords[randomIndex]] = [remainingWords[randomIndex], remainingWords[index]];
           }
+          const sally = remainingWords.indexOf('SALLY');
+          if (sally > 0) [remainingWords[0], remainingWords[sally]] = [remainingWords[sally], remainingWords[0]];
         }
 
         function updateSelection() {
