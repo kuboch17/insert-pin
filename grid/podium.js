@@ -31,8 +31,23 @@ function drawVictoryHarbour(canvas, reduced) {
     seed=563; fans=[]; glints=[];
     // Midday Riviera: broad colour planes keep the photos in focus.
     sun=w*(w<800?.095:.19);
-    wash(0,600,'#90d9f5','#c6edfa','#fff5d8');
-    oval('#ffdf78',sun,254,Math.min(76,w*.073));
+    wash(0,600,'#72c6ee','#ace3f5','#e3f5ef','#ffedcf');
+    const r=Math.min(68,w*.067);
+    const haze=c.createRadialGradient(sun,244,r,sun,244,r*3.1);
+    haze.addColorStop(0,'#fff0ada8');haze.addColorStop(1,'#fff4bf00');
+    rect(haze,0,0,w,555);
+    oval('#fff1a7',sun,244,r);
+    // Flat cloud banks echo the silhouettes of the headlands.
+    for(const [x,y,size] of [[.038,292,.9],[.285,195,.57],[.748,175,.83],[.958,327,1.1]]){
+      const s=size*Math.min(1,w/1240);
+      c.save();c.translate(x*w,y);c.scale(s,s);
+      c.fillStyle='#fffcf0b0';c.beginPath();c.moveTo(-145,0);
+      c.quadraticCurveTo(-128,-12,-81,-11);
+      c.bezierCurveTo(-48,-54,-9,-41,10,-22);
+      c.quadraticCurveTo(51,-35,76,-9);
+      c.quadraticCurveTo(130,-8,158,0);
+      c.fill();c.restore();
+    }
     function ridge(color, points){
       c.beginPath();c.moveTo(0,595);c.lineTo(0,points[0]);
       for(let i=1;i<points.length;i+=4){
@@ -46,17 +61,41 @@ function drawVictoryHarbour(canvas, reduced) {
 
     // Simple waterfront façades, with a pair of roof turrets.
     const unit=w/23;
+    wash(362,225,'#fff4d400','#fff1d555');
     for(let i=0;i<23;i++){
       const x=i*unit, y=532+Math.sin(i*.65)*16-Math.max(0,i-12)*8;
       rect(['#fff1c8','#f0b593','#f9d99d'][i%3],x,y,unit+1,595-y);
-      rect('#d08069',x,y,unit+1,6);
+      rect('#934f513f',x+unit*.72,y,unit*.28,595-y);
+      rect('#be6754',x,y,unit+1,6);
+      rect('#fff4d7',x,y+6,unit,3);
       if(i===18||i===20){
         rect('#ffedc5',x,y-40,unit,45);
         poly('#284e68',x-3,y-40,x+unit/2,y-87,x+unit+3,y-40);
       }
-      for(let k=0;k<2;k++)rect('#38748a',x+unit*(.18+k*.4),y+17,unit*.22,18);
+      for(let floor=y+16;floor<564;floor+=26){
+        for(let k=0;k<3;k++){
+          const left=x+unit*(.12+k*.3);
+          rect('#40657a',left,floor,unit*.13,13);
+          rect('#fff4cf',left-1,floor+13,unit*.13+2,2);
+        }
+      }
+      if(i%3===0 && i!==9){
+        oval('#226966',x,y+8,unit*.13,25);
+        oval('#35847b',x+unit*.19,y+18,unit*.09,19);
+      }
     }
-    wash(592,294,'#50c9c6','#159cae','#146084');
+    rect('#f8dfbe',0,577,w,5);
+    rect('#456b78',0,582,w,10);
+    wash(592,294,'#60cec0','#1ca5af','#176c8e','#113f62');
+    for(let i=0;i<115;i++){
+      const y=593+random()*219;
+      const x=random()*w;
+      rect(i%2?'#065b741e':'#f5fff329',x,y,12+random()*69,1+random()*3);
+    }
+    for(let i=0;i<39;i++){
+      const y=597+random()*232;
+      glints.push({x:sun+(random()-.5)*(y-420)*.64,y,b:8+random()*42,p:random()*7});
+    }
     for(let i=0;i<35;i++)glints.push({
       x:random()*w,y:605+random()*204,b:12+random()*74,p:random()*7
     });
@@ -64,13 +103,23 @@ function drawVictoryHarbour(canvas, reduced) {
     for(const side of [-1,1]){
       c.save();c.translate(side===1?0:w,0);
       const k=Math.min(w/1650,1.08);c.scale(k*side,k);
-      for(let i=0;i<5;i++){
-        c.save();c.rotate(i*.36-.12);
-        c.beginPath();c.moveTo(-24,-22);
-        const length=[256,224,193,210,262][i];
-        c.quadraticCurveTo(length*.74,-33,length,70);
-        c.quadraticCurveTo(length*.55,25,-24,24);
-        c.fillStyle=i%2?'#18636a':'#164b57';c.fill();c.restore();
+      // Tapering fronds in two tones, kept clear of the headline.
+      for(let i=0;i<6;i++){
+        c.save();c.rotate(i*.303-.15);
+        const length=[260,237,204,205,232,272][i];
+        c.scale(length/245,1);
+        c.beginPath();c.moveTo(-13,-12);
+        c.quadraticCurveTo(152,-54,245,80);
+        for(let n=13;n>0;n--){
+          const t=n/14;
+          const y=-30*t+110*t*t;
+          c.lineTo(t*245,y);
+          c.quadraticCurveTo(t*245-4,y+12*sin(t*PI),t*245-25,y+36*sin(t*PI));
+        }
+        c.lineTo(0,12);c.closePath();
+        c.fillStyle=i%2?'#145e60':'#0d4351';c.fill();
+        c.beginPath();c.moveTo(0,-6);c.quadraticCurveTo(138,-32,236,72);
+        c.strokeStyle='#89bea457';c.lineWidth=2;c.stroke();c.restore();
       }
       c.restore();
     }
@@ -150,11 +199,14 @@ function drawVictoryHarbour(canvas, reduced) {
     }
     c.globalAlpha=1;
     const boat=Math.min(1,w/1250);
-    yacht(w*(w<800?.12:.336),(w<800?639:674)+sin(t*1.6)*2,.45*boat);
-    yacht(w*.67,(w<800?637:681)+cos(t*1.65)*2,.41*boat);
+    yacht(w*(w<800?.12:.368),(w<800?639:727)+sin(t*1.6)*2,.31*boat);
+    yacht(w*.672,(w<800?637:673)+cos(t*1.65)*2,.41*boat);
     gull(t);
     rect('#103651',0,862,w,138);
     for(const f of fans)spectator(f,t);
+    wash(868,132,'#103651','#082840','#071f35');
+    rect('#eebf774d',0,889,w,2);
+    oval('#04152666',w*(w<800?.31:.5),918,Math.min(305,w*.224),13);
     if(w>820){
       flag(w*.13,857,t,1,false);
       flag(w*.694,853,t+.6,-1,true);

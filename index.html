@@ -548,7 +548,7 @@
         pointer-events: none;
         background: radial-gradient(ellipse at center, #ca59f7eb, #220835cc 68%);
         backdrop-filter: blur(5px);
-        animation: nebra-light 3.6s both;
+        animation: nebra-light 6.3s both;
       }
       .nebra.reveal .nebra-print::after {
         content: "";
@@ -560,8 +560,8 @@
       .nebra.reveal .nebra-print + .nebra-print::after { animation-delay: 1.05s; }
       .connections-panel:has(:is(.nebra, .hamburghini-photo).reveal) .celebration { z-index: 7; }
       @keyframes nebra-light {
-        0%, 96%, 100% { opacity: 0; }
-        10%, 72% { opacity: 1; }
+        0%, 98%, 100% { opacity: 0; }
+        6%, 85% { opacity: 1; }
       }
       @keyframes nebra-glint {
         from { transform: translateX(-105%); }
@@ -1317,6 +1317,13 @@
 
           <svg overflow="visible" class="podium" viewBox="0 0 540 407" role="img" aria-label="My dvaja spolu na prvom mieste s víťazným pohárom">
             <defs>
+              <linearGradient id="step" x2="0" y2="1">
+                <stop stop-color="#f14548"/><stop offset="1" stop-color="#a20c29"/>
+              </linearGradient>
+              <g id="laurel" fill="#ffdd91">
+                <path d="M226 385Q184 366 192 319" stroke="#ffdd91" stroke-width="2.4" fill="none"/>
+                <path d="M191 329Q182 318 194 307Q198 319 191 329M191 344Q176 339 175 325Q188 329 191 344M194 347Q192 332 207 326Q206 340 194 347M198 361Q179 359 176 347Q192 349 198 361M201 362Q196 349 211 341Q213 352 201 362M210 374Q193 377 184 366Q201 364 210 374M214 376Q203 363 216 355Q220 366 214 376M226 385Q210 394 198 382Q213 378 226 385"/>
+              </g>
               <linearGradient id="suit"><stop stop-color="#aa122a"/><stop offset=".45" stop-color="#ff424e"/><stop offset="1" stop-color="#ad102d"/></linearGradient>
               <linearGradient id="gold"><stop stop-color="#ab6820"/><stop offset=".29" stop-color="#fff5a8"/><stop offset=".54" stop-color="#eba745"/><stop offset=".87" stop-color="#ffe18b"/><stop offset="1" stop-color="#a86627"/></linearGradient>
             </defs>
@@ -1365,10 +1372,11 @@
                 <g fill="#22232d" stroke="#fff2e4" stroke-width="3"><rect x="-61" y="42" width="31" height="31" rx="11"/><rect x="30" y="42" width="31" height="31" rx="11"/></g>
               </g>
             </g>
-            <path fill="#3e4148" d="M0 337H540V405H0Z"/>
-            <path fill="#99999a" d="M0 337L20 329H517L540 337Z"/>
-            <path fill="url(#suit)" d="M92 296H448V405H92Z"/>
+            <path fill="#243f58" d="M0 337H540V405H0Z"/>
+            <path fill="#66879a" d="M0 337L20 329H517L540 337Z"/>
+            <path fill="url(#step)" d="M92 296H448V405H92Z"/>
             <path fill="#ff827a" d="M92 296L112 288H428L448 296Z"/>
+            <use href="#laurel"/><use href="#laurel" transform="translate(540 0) scale(-1 1)"/>
             <g fill="#fff" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic">
               <text x="270" y="382" font-size="97">1</text>
               <text x="46" y="388" font-size="49">2</text><text x="493" y="388" font-size="49">3</text>
@@ -2323,12 +2331,12 @@
               `translate(${x + side * width * spread}px, ${y + width * lift}px) rotate(${side * angle}deg) scale(${width / print.offsetWidth * size})`;
             return print.animate([
               { transform: pose(.04, .45, 36, .12), opacity: 0, easing: 'cubic-bezier(.15,.7,.25,1)' },
-              { transform: pose(.52, -.05, 10, 1.04), opacity: 1, offset: .14, easing: 'ease-out' },
-              { transform: pose(.48, 0, 6, 1), offset: .23 },
-              { transform: pose(.48, -.025, 5, 1.035), offset: .7, easing: 'cubic-bezier(.65,-.08,.24,1)' },
-              { transform: `translate(-4px, 5px) rotate(${side * 13}deg) scale(.93)`, offset: .94, easing: 'ease-out' },
+              { transform: pose(.52, -.05, 10, 1.04), opacity: 1, offset: .08, easing: 'ease-out' },
+              { transform: pose(.48, 0, 6, 1), offset: .135 },
+              { transform: pose(.48, -.025, 5, 1.035), offset: .85, easing: 'cubic-bezier(.65,-.08,.24,1)' },
+              { transform: `translate(-4px, 5px) rotate(${side * 13}deg) scale(.93)`, offset: .965, easing: 'ease-out' },
               { transform: getComputedStyle(print).transform },
-            ], { duration: 3600, delay: index * 160, fill: 'backwards' });
+            ], { duration: 6300, delay: index * 160, fill: 'backwards' });
           });
           activePhotos = { node: photos, flights };
           Promise.allSettled(flights.map(flight => flight.finished)).then(() => {

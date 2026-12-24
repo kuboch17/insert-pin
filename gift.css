@@ -96,9 +96,9 @@
 .prize h2 {
   position:absolute;top:4%;width:100%;margin:0;outline:none;
   font:400 min(4vw,5.6dvh)/1.07 Georgia,serif;letter-spacing:-.04em;
-  color:#112f4b;text-wrap:balance;animation:appearGP .7s 1.4s backwards;
+  color:#0a2c46;text-shadow:0 1px 1px #ffffff50;text-wrap:balance;animation:appearGP .7s 1.4s backwards;
 }
-.prize em {color:#96312e;white-space:nowrap}
+.prize em {color:#922236;white-space:nowrap}
 .tickets,.podium,.again {position:absolute;left:50%;translate:-50% 0}
 .tickets {
   top:15%;width:min(27vw,42dvh);aspect-ratio:16/9;
@@ -109,7 +109,7 @@
 .winter-card {
   display:block;position:relative;container-type:inline-size;aspect-ratio:16/9;
   overflow:hidden;border-radius:2.1% / 3.7%;background:#031128;color:white;
-  box-shadow:0 6px 14px #001c3d40;font-family:Arial,sans-serif;text-align:center;
+  box-shadow:0 2px 4px #07182c45,0 9px 16px -5px #07182c55;font-family:Arial,sans-serif;text-align:center;
 }
 .winter-card img {position:absolute;inset:0;width:100%;height:100%}
 .winter-copy {position:absolute;inset:13% 0 auto;display:grid;justify-items:center;line-height:1}
@@ -142,10 +142,10 @@
   .voucher-view[open] {padding-top:8dvh}
 }
 
-.podium {width:min(37vw,55dvh);bottom:8%;filter:drop-shadow(0 10px 12px #0005);animation:dropGP .75s both}
+.podium {width:min(37vw,55dvh);bottom:8%;filter:drop-shadow(0 6px 6px #001e3752);animation:dropGP .75s both}
 .winners {animation:champions .7s ease-out .12s both}
 @keyframes champions {from{translate:0 25px;opacity:0}65%{translate:0 -16px}}
-.prints img,.location {position:absolute;box-shadow:0 10px 26px #0008;background:#fffcf4;animation:dropGP .75s 2.1s backwards}
+.prints img,.location {position:absolute;box-shadow:0 2px 3px #102e414a,0 12px 21px -6px #102e4166;background:#fffcf4;animation:dropGP .75s 2.1s backwards}
 .prints img {width:min(26vw,47dvh);border:solid .8dvh #fffcf4}
 .prints img:first-child {width:min(31.5vw,55dvh);left:2.5%;top:36%;transform:rotate(-5deg)}
 .prints img+img {right:4%;top:25%;transform:rotate(4deg);animation-delay:2.25s}
