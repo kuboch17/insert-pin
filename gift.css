@@ -145,10 +145,20 @@
 .podium {width:min(37vw,55dvh);bottom:8%;filter:drop-shadow(0 6px 6px #001e3752);animation:dropGP .75s both}
 .winners {animation:champions .7s ease-out .12s both}
 @keyframes champions {from{translate:0 25px;opacity:0}65%{translate:0 -16px}}
-.prints img,.location {position:absolute;box-shadow:0 2px 3px #102e414a,0 12px 21px -6px #102e4166;background:#fffcf4;animation:dropGP .75s 2.1s backwards}
-.prints img {width:min(26vw,47dvh);border:solid .8dvh #fffcf4}
-.prints img:first-child {width:min(31.5vw,55dvh);left:2.5%;top:36%;transform:rotate(-5deg)}
-.prints img+img {right:4%;top:25%;transform:rotate(4deg);animation-delay:2.25s}
+:is(.kart-photo,.track-photo),.location {position:absolute;box-shadow:0 2px 3px #102e414a,0 12px 21px -6px #102e4166;background:#fffcf4;animation:dropGP .75s 2.1s backwards}
+:is(.kart-photo,.track-photo) {width:min(26vw,47dvh);border:solid .8dvh #fffcf4}
+.kart-photo {width:min(31.5vw,53dvh);left:2.5%;top:35%;margin:0;transform:rotate(-5deg);container-type:inline-size}
+.kart-photo img {width:100%;display:block}
+.kart-photo figcaption {
+  display:flex;align-items:center;justify-content:center;gap:3cqw;
+  padding:1cqw 0 3cqw;color:#122f47;
+  font:italic 900 7.5cqw/1 "DM Sans",Arial,sans-serif;letter-spacing:-.05em;
+}
+.kart-photo figcaption::before,.kart-photo figcaption::after {
+  content:"";width:9cqw;height:4.5cqw;transform:skew(-14deg);
+  background:repeating-conic-gradient(#cf263c 0 25%,transparent 0 50%) 0 0/4.5cqw 4.5cqw;
+}
+.track-photo {right:4%;top:25%;transform:rotate(4deg);animation-delay:2.25s}
 .location {right:6%;top:56%;width:min(22vw,40dvh);padding:.7dvh;transform:rotate(-3deg);animation-delay:2.45s}
 .location a {display:block;text-decoration:none;color:#292830}
 .location a:hover strong {text-decoration:underline}
@@ -165,17 +175,17 @@
   .gift-hint::before {top:-4px;left:auto;right:18%}
   .tickets {width:min(39vw,39dvh);top:17%}
   .podium {width:min(50vw,51dvh);bottom:11%}
-  .prints img {width:27vw}
-  .prints img:first-child {width:30vw;left:2%;top:41%}
-  .prints img+img {right:2%;top:39%}
+  :is(.kart-photo,.track-photo) {width:27vw}
+  .kart-photo {width:30vw;left:2%;top:39%}
+  .track-photo {right:2%;top:39%}
   .location {right:2%;width:24vw;top:63%}
 }
 @media(max-aspect-ratio:4/5){
   .prize h2 {font-size:min(7vw,4dvh);padding:0 5%}
   .tickets {width:min(63vw,32dvh);top:16%}
-  .prints img {width:min(40vw,26dvh);border-width:4px}
-  .prints img:first-child {width:min(45vw,29dvh);top:41%;left:3%}
-  .prints img+img {top:43%;right:7%}
+  :is(.kart-photo,.track-photo) {width:min(40vw,26dvh);border-width:4px}
+  .kart-photo {width:min(45vw,28dvh);top:39%;left:3%}
+  .track-photo {top:43%;right:7%}
   .podium {width:min(56vw,32dvh);left:31%;bottom:11%}
   .location {width:35vw;right:4%;top:68%}
   .location strong {font-size:3.2vw}

@@ -99,10 +99,14 @@ function drawVictoryHarbour(canvas, reduced) {
     for(let i=0;i<35;i++)glints.push({
       x:random()*w,y:605+random()*204,b:12+random()*74,p:random()*7
     });
+    // The small boats share the race artwork and are baked into the still layer.
+    const boat=Math.min(1,w/1250);
+    paintVessel(c,w*(w<800?.12:.374),w<800?639:745,.185*boat,'yacht');
+    paintVessel(c,w*.671,w<800?637:687,.31*boat,'sail',true);
     // Palm leaves frame the upper corners without covering the title.
     for(const side of [-1,1]){
       c.save();c.translate(side===1?0:w,0);
-      const k=Math.min(w/1650,1.08);c.scale(k*side,k);
+      const k=Math.min(w/1950,1.08);c.scale(k*side,k);
       // Tapering fronds in two tones, kept clear of the headline.
       for(let i=0;i<6;i++){
         c.save();c.rotate(i*.303-.15);
@@ -128,21 +132,6 @@ function drawVictoryHarbour(canvas, reduced) {
       fans.push({x,y:843+random()*14,scale:size,shift:random()*6,speed:2+random(),pose:random()});
     }
   }
-  function yacht(x,y,size) {
-    c.save();c.translate(x,y);c.scale(size,size);
-    stroke('#ffe1b3',3,-20,-123,-20,-56);
-    poly('#ea3952',-20,-121,17,-112,-20,-104);
-    for(let j=2;j>=0;j--){
-      c.save();c.translate(0,-j*19);
-      poly('#ffe1b3',-95+j*22,-20,-83+j*22,-46,48-j*19,-46,83-j*21,-20);
-      poly('#413459',-76+j*22,-40,48-j*19,-40,63-j*20,-31,-80+j*22,-31);
-      c.restore();
-    }
-    poly('#fff0c8',-136,-26,147,-35,115,-5,-112,0);
-    poly('#2b2442',-125,-14,131,-21,115,-5,-112,0);
-    for(let i=-87;i<107;i+=20)oval('#ffc575',i,-10-i*.025,2.6);
-    oval('#ffd39888',0,3,121,2);c.restore();
-  }
   function spectator(f,t){
     const sway=sin(t*f.speed+f.shift);
     const ink='#103651';
@@ -157,17 +146,17 @@ function drawVictoryHarbour(canvas, reduced) {
     oval(ink,0,1,10,12);
     c.restore();
   }
-  function flag(x,y,t,flip,checkered){
+  function flag(x,y,t){
     c.save();c.translate(x,y);
     const s=Math.min(.48,w/2250);
-    c.scale(s*flip,s);c.rotate(-.16+.1*sin(t*2.7+x));
+    c.scale(-s,s);c.rotate(-.16+.1*sin(t*2.7+x));
     stroke('#e6bc8b',4,0,0,0,-136);
     const wave=u=>-136+u*(8*sin(u*.10-t*4)+.04*u)/78;
     for(let u=0;u<84;u+=7){
-      const size=checkered?14:28;
+      const size=14;
       for(let j=0;j<56;j+=size){
-        const dark=checkered?(Math.floor(u/14)+j/14)%2:j===0;
-        poly(dark?(checkered?'#211d37':'#e93349'):'#fff0cd',u,wave(u)+j,u+7.5,wave(u+7)+j,u+7.5,wave(u+7)+j+size+.4,u,wave(u)+j+size+.4);
+        const dark=(Math.floor(u/14)+j/14)%2;
+        poly(dark?'#211d37':'#fff0cd',u,wave(u)+j,u+7.5,wave(u+7)+j,u+7.5,wave(u+7)+j+size+.4,u,wave(u)+j+size+.4);
       }
     }
     c.restore();
@@ -198,25 +187,20 @@ function drawVictoryHarbour(canvas, reduced) {
       rect('#ddfffb',g.x+6*a,g.y,g.b*(1+.2*a),2);
     }
     c.globalAlpha=1;
-    const boat=Math.min(1,w/1250);
-    yacht(w*(w<800?.12:.368),(w<800?639:727)+sin(t*1.6)*2,.31*boat);
-    yacht(w*.672,(w<800?637:673)+cos(t*1.65)*2,.41*boat);
     gull(t);
     rect('#103651',0,862,w,138);
     for(const f of fans)spectator(f,t);
     wash(868,132,'#103651','#082840','#071f35');
-    rect('#eebf774d',0,889,w,2);
     oval('#04152666',w*(w<800?.31:.5),918,Math.min(305,w*.224),13);
     if(w>820){
-      flag(w*.13,857,t,1,false);
-      flag(w*.694,853,t+.6,-1,true);
+      flag(w*.694,853,t+.6);
     }
   }
   function resize(){
     const {clientWidth:width,clientHeight:height}=canvas;
     if(!width||!height)return;
     w=1000*width/height;
-    scale=Math.min(1.6,devicePixelRatio)*height/1000;
+    scale=Math.min(1.5,devicePixelRatio,Math.sqrt(1900000/(width*height)))*height/1000;
     canvas.width=landscape.width=Math.round(w*scale);
     canvas.height=landscape.height=Math.round(1000*scale);
     for(const context of [paint,view])context.setTransform(canvas.width/w,0,0,canvas.height/1000,0,0);
@@ -224,7 +208,7 @@ function drawVictoryHarbour(canvas, reduced) {
   }
   function animate(now){
     if(!canvas.isConnected||reduced.matches)return;
-    if(now-last>=1000/30-1){draw((now-start)/1000);last=now}
+    if(now-last>=1000/24-1){draw((now-start)/1000);last=now}
     raf=requestAnimationFrame(animate);
   }
   function motion(){
