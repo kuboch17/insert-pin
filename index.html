@@ -548,7 +548,7 @@
         pointer-events: none;
         background: radial-gradient(ellipse at center, #ca59f7eb, #220835cc 68%);
         backdrop-filter: blur(5px);
-        animation: nebra-light 6.3s both;
+        animation: nebra-light 4.955s both;
       }
       .nebra.reveal .nebra-print::after {
         content: "";
@@ -561,7 +561,7 @@
       .connections-panel:has(:is(.nebra, .hamburghini-photo).reveal) .celebration { z-index: 7; }
       @keyframes nebra-light {
         0%, 98%, 100% { opacity: 0; }
-        6%, 85% { opacity: 1; }
+        7.6%, 81% { opacity: 1; }
       }
       @keyframes nebra-glint {
         from { transform: translateX(-105%); }
@@ -1267,7 +1267,7 @@
  <g class="couple">
    <path fill="#201726" d="M166 151L173 114H225L249 152L257 116H302L320 153Z"/>
    <use href="#driver-ja" x="119" y="9" width="127" height="129" transform="rotate(-7 182 127)"/>
-   <use href="#driver-ty" x="215" y="6" width="127" height="132" transform="rotate(-10 278 125)"/>
+   <use href="#driver-ty" x="215" y="6" width="127" height="132" transform="translate(7 -2) rotate(-30 278 72)"/>
  </g>
  <path d="M100 197L132 150H310L331 169H182L143 197Z" fill="currentColor"/>
  <path fill="none" stroke="#fff" stroke-width="4" d="M115 168L132 151H308L335 161L422 183"/>
@@ -1367,7 +1367,7 @@
                   <path d="M68 134V204" stroke="#741223" stroke-width="2"/>
                   <path fill="#181920" d="M30 201H108V216H30Z"/>
                 </g>
-                <use href="#driver-ty" x="-19" y="-17" width="174" height="166" transform="rotate(-9 68 113)"/>
+                <use href="#driver-ty" x="-19" y="-17" width="174" height="166" transform="translate(5 6) rotate(-30 68 66)"/>
               </g>
               <g transform="translate(270 130)">
                 <path d="M-38 12H-65Q-64 61 -21 61M38 12H65Q64 61 21 61" stroke="url(#gold)" stroke-width="9" fill="none"/>
@@ -2335,14 +2335,17 @@
             const y = innerHeight / 2 - rect.top - rect.height / 2;
             const pose = (spread, lift, angle, size) =>
               `translate(${x + side * width * spread}px, ${y + width * lift}px) rotate(${side * angle}deg) scale(${width / print.offsetWidth * size})`;
+            const settled = 850, stagger = 160;
+            const leave = settled + stagger + 3000;
+            const duration = leave + 945;
             return print.animate([
               { transform: pose(.04, .45, 36, .12), opacity: 0, easing: 'cubic-bezier(.15,.7,.25,1)' },
-              { transform: pose(.52, -.05, 10, 1.04), opacity: 1, offset: .08, easing: 'ease-out' },
-              { transform: pose(.48, 0, 6, 1), offset: .135 },
-              { transform: pose(.48, -.025, 5, 1.035), offset: .85, easing: 'cubic-bezier(.65,-.08,.24,1)' },
-              { transform: `translate(-4px, 5px) rotate(${side * 13}deg) scale(.93)`, offset: .965, easing: 'ease-out' },
+              { transform: pose(.52, -.05, 10, 1.04), opacity: 1, offset: 504 / duration, easing: 'ease-out' },
+              { transform: pose(.48, 0, 6, 1), offset: settled / duration },
+              { transform: pose(.48, -.025, 5, 1.035), offset: leave / duration, easing: 'cubic-bezier(.65,-.08,.24,1)' },
+              { transform: `translate(-4px, 5px) rotate(${side * 13}deg) scale(.93)`, offset: 4735 / duration, easing: 'ease-out' },
               { transform: getComputedStyle(print).transform },
-            ], { duration: 6300, delay: index * 160, fill: 'backwards' });
+            ], { duration, delay: index * stagger, fill: 'backwards' });
           });
           activePhotos = { node: photos, flights };
           Promise.allSettled(flights.map(flight => flight.finished)).then(() => {
