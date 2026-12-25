@@ -30,11 +30,58 @@
         color: #fffafc;
       }
 
+      #pin-panel { padding: 28px 20px; }
+      .intro { position: relative; z-index: 1; text-align: center; }
+      .intro h1 { font: 400 clamp(50px, 8svh, 84px)/1 Georgia, serif; letter-spacing: -.05em; }
+      .intro ol {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(12px, 1.4vw, 22px);
+        list-style: none;
+        padding: 0;
+        margin: clamp(24px, 5svh, 52px) 0;
+      }
+      .intro li {
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 1em;
+        width: clamp(140px, min(18vw, 21svh), 192px);
+        aspect-ratio: 1;
+        background: #fff7f2;
+        color: #60213d;
+        border-radius: 22px;
+        box-shadow: 0 8px 22px #5d103521;
+        font-size: clamp(16px, 1.4vw, 19px);
+        font-weight: 700;
+        letter-spacing: -.035em;
+      }
+      .intro li svg { width: 36%; }
+      #start {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 15px 48px;
+        border-radius: 40px;
+        border: 0;
+        background: #ffda92;
+        color: #551633;
+        font: 700 18px "DM Sans", Arial, sans-serif;
+        cursor: pointer;
+      }
+      #start:hover { background: #ffe6b7; }
+      #start:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+      @media (prefers-reduced-motion: no-preference) {
+        .intro { animation: pin-enter .5s ease both; }
+        #start svg { transition: transform .2s; }
+        #start:hover svg { transform: translateX(4px); }
+      }
       .desktop-only-note { display: none; }
 
       @media (max-width: 700px), (pointer: coarse) and (hover: none) {
         #pin-panel { padding: 24px; }
-        #pin-panel .pin-form, #pin-panel .pin-flower { display: none; }
+        #pin-panel .intro, #pin-panel .pin-flower { display: none; }
 
         .desktop-only-note {
           display: block;
@@ -944,7 +991,7 @@
         100% { opacity: 0; transform: translate(var(--petal-drift), 104svh) rotate(195deg); }
       }
 
-      .word-panel .pin-flower, :is(.connections-panel, .gift-page) .pin-flower {
+      .word-panel .pin-flower, :is(#pin-panel, .connections-panel, .gift-page) .pin-flower {
         left: auto;
         right: clamp(-70px, 1vw, 18px);
         bottom: clamp(-118px, -12svh, -48px);
@@ -960,7 +1007,7 @@
         transform-origin: 60% 65%;
       }
 
-      .word-panel .pin-flower.is-mirrored, :is(.connections-panel, .gift-page) .pin-flower.is-mirrored {
+      .word-panel .pin-flower.is-mirrored, :is(#pin-panel, .connections-panel, .gift-page) .pin-flower.is-mirrored {
         left: calc(clamp(-96px, -4vw, -26px) + 38px);
         right: auto;
         bottom: clamp(-88px, -8svh, -34px);
@@ -990,19 +1037,42 @@
   <body>
     <div class="pin-panel" id="pin-panel">
       <p class="desktop-only-note">Prejdi prosím na PC.</p>
-      <form class="pin-form" id="pin-form" aria-labelledby="pin-title">
-        <h1 id="pin-title"><label for="pin">Zadajte PIN</label></h1>
-        <div class="pin-entry" id="pin-entry">
-          <div class="pin-boxes" aria-hidden="true">
-            <span class="pin-box is-current"></span>
-            <span class="pin-box"></span>
-            <span class="pin-box"></span>
-            <span class="pin-box"></span>
-          </div>
-          <input class="pin-input" id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-describedby="pin-error" />
-        </div>
-        <p class="pin-error" id="pin-error" role="status"></p>
-      </form>
+      <section class="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">3 úlohy</h1>
+        <ol>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <g fill="#579879">
+                <rect x="3" y="9" width="27" height="27" rx="5"/>
+                <rect x="34" y="9" width="27" height="27" rx="5" fill="#eab252"/>
+                <rect x="3" y="40" width="17" height="15" rx="3" fill="#cebcc3"/>
+                <rect x="24" y="40" width="16" height="15" rx="3"/>
+                <rect x="44" y="40" width="17" height="15" rx="3"/>
+              </g>
+              <path d="M8 16l4 13 4.5-11 4.5 11 4-13 M53 22.5a5.5 6.5 0 1 1-11 0 5.5 6.5 0 1 1 11 0" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Wordle
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="5" y="5" width="25" height="25" rx="6" fill="#f3c35f"/>
+              <rect x="34" y="5" width="25" height="25" rx="6" fill="#92bb80"/>
+              <rect x="5" y="34" width="25" height="25" rx="6" fill="#89afdc"/>
+              <rect x="34" y="34" width="25" height="25" rx="6" fill="#b494ce"/>
+            </svg>
+            Connections
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M19 30V18a13 13 0 0 1 26 0v12" fill="none" stroke="#d7a24f" stroke-width="6"/>
+              <path fill="#d84c70" d="M32 60C25 55 4 43 4 29a15 15 0 0 1 28-6 15 15 0 0 1 28 6C60 43 39 55 32 60"/>
+              <path fill="#fff6ef" d="M30 38a5 5 0 1 1 4 0l1 7h-6Z"/>
+            </svg>
+            Zámok
+          </li>
+        </ol>
+        <button id="start" type="button">Štart <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </section>
     </div>
 
     <template id="magnolia-art">
@@ -1168,6 +1238,9 @@
                 <linearGradient id="bow" x1=".2" y1="0" x2=".8" y2="1">
                   <stop stop-color="#fff5c3"/><stop offset=".38" stop-color="#ffc465"/><stop offset=".64" stop-color="#ffdf94"/><stop offset="1" stop-color="#d57a3f"/>
                 </linearGradient>
+                <linearGradient id="ruby" x2="0" y2="1">
+                  <stop stop-color="#f34365"/><stop offset="1" stop-color="#8d092e"/>
+                </linearGradient>
                 <g id="loop">
                   <path fill="url(#bow)" d="M203 119C181 65 139 5 103 29Q87 39 80 77C75 116 147 130 203 119Z"/>
                   <path fill="#ac4d32" d="M193 116C157 86 99 53 89 79C81 104 144 123 193 116Z"/>
@@ -1190,9 +1263,33 @@
                 <path class="tail" fill="url(#bow)" d="M208 102Q297 110 353 234L322 220L306 252Q278 154 208 125Z"/>
                 <rect x="176" y="87" width="48" height="44" rx="15" fill="url(#satin)"/>
               </g>
+              <g transform="translate(200 252)">
+                <g class="gift-lock">
+                  <g class="shackle" fill="none" stroke-linecap="round">
+                    <path d="M-23 -10V-35a23 23 0 0 1 46 0v25" stroke="#853120" stroke-width="15"/>
+                    <path d="M-23 -10V-35a23 23 0 0 1 46 0v25" stroke="url(#bow)" stroke-width="11"/>
+                  </g>
+                  <path fill="url(#ruby)" stroke="url(#bow)" stroke-width="5" d="M0 50C-10 43-51 17-51-7A28 28 0 0 1 0-23 28 28 0 0 1 51-7C51 17 10 43 0 50Z"/>
+                  <path d="M-41 -9Q-39 -22-26 -24" stroke="#ffb6ad" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path fill="url(#bow)" d="M-4 7a10 10 0 1 1 8 0l3 15H-7Z"/>
+                </g>
+              </g>
             </svg>
             <span class="gift-hint">Potiahni za stužku</span>
           </button>
+          <form class="pin-form" id="pin-form" aria-labelledby="pin-title">
+            <h1 id="pin-title"><label for="pin">Zadaj PIN</label></h1>
+            <div class="pin-entry" id="pin-entry">
+              <div class="pin-boxes" aria-hidden="true">
+                <span class="pin-box is-current"></span>
+                <span class="pin-box"></span>
+                <span class="pin-box"></span>
+                <span class="pin-box"></span>
+              </div>
+              <input class="pin-input" id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-describedby="pin-error" />
+            </div>
+            <p class="pin-error" id="pin-error" role="status"></p>
+          </form>
         </div>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 
@@ -1847,13 +1944,8 @@
     <script>
       const accessPin = '1802';
       const panel = document.getElementById('pin-panel');
-      const form = document.getElementById('pin-form');
-      const input = document.getElementById('pin');
-      const entry = document.getElementById('pin-entry');
-      const error = document.getElementById('pin-error');
       const giftTemplate = document.getElementById('gift-page');
       const puzzleTemplate = document.getElementById('word-puzzle');
-      const boxes = Array.from(entry.querySelectorAll('.pin-box'));
 
       const roleModelGroup = {
         title: 'Prvé slová piesní ROLE MODEL',
@@ -1885,7 +1977,7 @@
       ];
 
       function showGift(currentPage) {
-        startGrandPrix(currentPage, giftTemplate, addFloralDetails, updateMusicVolume, celebrate);
+        startGrandPrix(currentPage, giftTemplate, addFloralDetails, updateMusicVolume, setupGiftPin);
       }
 
       function celebrate(page, count = 54) {
@@ -2846,49 +2938,60 @@
         board.focus();
       }
 
-      function updateBoxes() {
-        const digitsEntered = input.value.length;
-        const currentBox = Math.min(input.selectionStart ?? digitsEntered, boxes.length - 1);
+      function setupGiftPin(root, onUnlock) {
+        const form = root.querySelector('#pin-form');
+        const input = root.querySelector('#pin');
+        const entry = root.querySelector('#pin-entry');
+        const error = root.querySelector('#pin-error');
+        const boxes = Array.from(entry.querySelectorAll('.pin-box'));
 
-        boxes.forEach((box, index) => {
-          box.classList.toggle('is-filled', index < digitsEntered);
-          box.classList.toggle('is-current', index === currentBox);
-        });
-      }
+        function updateBoxes() {
+          const digitsEntered = input.value.length;
+          const currentBox = Math.min(input.selectionStart ?? digitsEntered, boxes.length - 1);
 
-      input.addEventListener('input', () => {
-        input.value = input.value.replace(/[^0-9]/g, '');
-        input.removeAttribute('aria-invalid');
-        entry.classList.remove('is-invalid');
-        error.textContent = '';
-        updateBoxes();
-
-        if (input.value.length === boxes.length) form.requestSubmit();
-      });
-
-      input.addEventListener('select', updateBoxes);
-      input.addEventListener('keyup', updateBoxes);
-      input.addEventListener('click', updateBoxes);
-      entry.addEventListener('animationend', () => entry.classList.remove('is-invalid'));
-
-      addFloralDetails(panel);
-
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        if (window.matchMedia('(max-width: 700px), (pointer: coarse) and (hover: none)').matches) return;
-
-        if (input.value !== accessPin) {
-          input.value = '';
-          input.setAttribute('aria-invalid', 'true');
-          error.textContent = 'Nesprávny PIN. Skúste znova.';
-          entry.classList.add('is-invalid');
-          updateBoxes();
-          input.focus();
-          return;
+          boxes.forEach((box, index) => {
+            box.classList.toggle('is-filled', index < digitsEntered);
+            box.classList.toggle('is-current', index === currentBox);
+          });
         }
 
-        startPuzzle();
-      });
+        input.addEventListener('input', () => {
+          input.value = input.value.replace(/[^0-9]/g, '');
+          input.removeAttribute('aria-invalid');
+          entry.classList.remove('is-invalid');
+          error.textContent = '';
+          updateBoxes();
+
+          if (input.value.length === boxes.length) form.requestSubmit();
+        });
+
+        input.addEventListener('select', updateBoxes);
+        input.addEventListener('keyup', updateBoxes);
+        input.addEventListener('click', updateBoxes);
+        entry.addEventListener('animationend', () => entry.classList.remove('is-invalid'));
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (input.disabled) return;
+
+          if (input.value !== accessPin) {
+            input.value = '';
+            input.setAttribute('aria-invalid', 'true');
+            error.textContent = 'Nesprávny PIN. Skús znova.';
+            entry.classList.add('is-invalid');
+            updateBoxes();
+            input.focus();
+            return;
+          }
+
+          input.disabled = true;
+          onUnlock();
+        });
+        input.focus({ preventScroll: true });
+      }
+
+      addFloralDetails(panel, true);
+      document.getElementById('start').addEventListener('click', startPuzzle, { once: true });
     </script>
   </body>
 </html>

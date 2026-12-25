@@ -43,6 +43,31 @@
 
 .gift-page .pin-flower { opacity:.55 }
 .present { width:min(106vw,85dvh); top:51%; }
+.locked .present {
+  left: 32%;
+  width: min(52vw, 72dvh);
+  pointer-events: none;
+  opacity: 1;
+  animation: none;
+}
+.locked .gift-hint { display: none; }
+.gift-lock { filter: drop-shadow(0 5px 3px #66112e88); }
+.gift-stage .pin-form {
+  position: absolute;
+  left: 70%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(32vw, 324px);
+}
+.unlocking .pin-form { animation: vanish .28s ease both; }
+.unlocking .shackle { transform: translateY(-17px); transition: transform .2s ease-out; }
+.unlocking .gift-lock { animation: drop-lock .32s .22s ease-in forwards; }
+@keyframes drop-lock { to { transform: translateY(64px) rotate(12deg); opacity: 0; } }
+.unlocking .present {
+  left: 50%;
+  width: min(106vw, 85dvh);
+  transition: left .5s .42s ease-in-out, width .5s .42s ease-in-out;
+}
 .present svg {display:block;width:100%;overflow:visible;filter:drop-shadow(0 15px 16px #3505244d)}
 @keyframes float-gift {50%{transform:translateY(-1%)}}
 .pulling .present,.unwrapping .present {animation:none;cursor:grabbing}

@@ -315,7 +315,7 @@ function monacoHarbour(canvas) {
   };
 }
 
-function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
+function startGrandPrix(current, template, flowers, musicVolume, setupPin) {
   const root=template.content.firstElementChild.cloneNode(true);
   current.replaceWith(root);
   flowers(root,true);
@@ -325,7 +325,28 @@ function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
   const cars=['.us','.lando','.max'].map(get);
   const rows=[...root.querySelectorAll('.line')];
   let drag=null,started=false,stopHarbour;
-  box.focus({preventScroll:true});window.scrollTo(0,0);
+  window.scrollTo(0,0);
+  function enableGift() {
+    get('.pin-form')?.remove();
+    get('.gift-lock')?.remove();
+    root.classList.remove('locked','unlocking');
+    box.disabled=false;
+    box.focus({preventScroll:true});
+  }
+  if (setupPin) {
+    box.disabled=true;
+    root.classList.add('locked');
+    setupPin(root, () => {
+      const click=new Audio('grid/unlock.wav');
+      click.volume=.27;
+      click.play().catch(()=>{});
+      if (reduced.matches) return enableGift();
+      root.classList.add('unlocking');
+      setTimeout(enableGift, 920);
+    });
+  } else {
+    enableGift();
+  }
   const original=tail.getAttribute('d');
   function tug(x,y,p) {
     const ex=333+x,ey=232+y;
@@ -334,7 +355,7 @@ function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
     box.style.setProperty('--lift',-p*9+'px');
   }
   box.onpointerdown=e=>{
-    if(started||drag||e.button!==0||!e.isPrimary)return;
+    if(box.disabled||started||drag||e.button!==0||!e.isPrimary)return;
     const r=box.getBoundingClientRect();
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,k:400/r.width};
     box.setPointerCapture(e.pointerId);root.classList.add('pulling');musicVolume();
@@ -352,9 +373,9 @@ function startGrandPrix(current, template, flowers, musicVolume, celebrate) {
     box.style.cssText='';musicVolume();
   };
   box.onclick=e=>{if(e.detail===0)launch()};
-  get('.again').onclick=()=>{stopHarbour?.();sound.pause();startGrandPrix(root,template,flowers,musicVolume,celebrate)};
+  get('.again').onclick=()=>{stopHarbour?.();sound.pause();startGrandPrix(root,template,flowers,musicVolume)};
   function launch(){
-    if(started)return;
+    if(box.disabled||started)return;
     started=true;drag=null;box.disabled=true;
     root.classList.remove('pulling');root.classList.add('unwrapping');musicVolume();
     if(reduced.matches){finish();return}
